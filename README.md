@@ -6,6 +6,8 @@ It is for teams that want requirements to be precise, reviewable, and traceable 
 
 The canonical standard lives in the existing technical directory [`specs/requirements/spec-trace/`](./specs/requirements/spec-trace/). Repository paths, package identifiers, schemas, namespaces, and tool names that still use `SpecTrace` or `spec-trace` remain technical compatibility identifiers in this edition. This README is the practical front door, not the authority.
 
+[Trace .NET implementations and test results to requirements](docs/dotnet-proof.md) with the optional annotations, C# analyzer and evidence collector.
+
 ## Documentation And Mirroring
 
 The source documentation for this repository lives under [`docs/`](./docs/).
