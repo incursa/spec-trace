@@ -24,6 +24,14 @@ jobs:
         shell: pwsh
         run: dotnet test tests/SpecTrace.Tool.Tests/SpecTrace.Tool.Tests.csproj
 
+      - name: Test and pack the .NET proof toolchain
+        run: |
+          dotnet test tests/SpecAttest.Analyzers.Tests -c Release
+          dotnet test tests/SpecAttest.Proof.Tests -c Release
+          for project in SpecAttest.Annotations SpecAttest.Analyzers SpecAttest.Proof; do
+            dotnet pack "src/$project" -c Release --no-build -o "$RUNNER_TEMP/proof"
+          done
+
       - name: Validate canonical JSON artifacts
         shell: pwsh
         run: ./scripts/Test-SpecTraceRepository.ps1 -Profile core
